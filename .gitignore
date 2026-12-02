@@ -1,0 +1,6 @@
+# Local cleanup reports may contain personal paths
+Developer-Cleaner-Reports/
+*.log
+*.tmp
+*.dmp
+*.etl
