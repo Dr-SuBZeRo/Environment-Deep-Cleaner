@@ -1,116 +1,195 @@
-# Developer Environment Deep Cleaner
+<div align="center">
 
-A menu-driven PowerShell utility for Windows 11 that removes selected disposable caches, temporary files, old logs, crash reports and optionally selected project build outputs.
+# ⚡ Environment Deep Cleaner
 
-**Current version:** `v3.0.1`  
-**Developer:** [SuBZeRo](https://github.com/Dr-SuBZeRo)  
-**License:** Apache License 2.0
+### One toolkit. Two cleaners. A cleaner Windows development environment.
 
-## Features
+<p>
+  <a href="https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/releases"><img src="https://img.shields.io/github/v/release/Dr-SuBZeRo/Environment-Deep-Cleaner?display_name=tag&style=for-the-badge&color=2563eb" alt="Latest release"></a>
+  <a href="https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Dr-SuBZeRo/Environment-Deep-Cleaner?style=for-the-badge&color=0f766e" alt="Apache 2.0 license"></a>
+  <a href="https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/stargazers"><img src="https://img.shields.io/github/stars/Dr-SuBZeRo/Environment-Deep-Cleaner?style=for-the-badge" alt="GitHub stars"></a>
+  <a href="https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/issues"><img src="https://img.shields.io/github/issues/Dr-SuBZeRo/Environment-Deep-Cleaner?style=for-the-badge" alt="Issues"></a>
+</p>
 
-- Visual Studio Code and VS Code Insiders cache folders
-- Visual Studio ComponentModel cache
-- Antigravity IDE cache locations
-- ChatGPT/OpenAI desktop cache locations where matching folders exist
-- Old IDE/Codex log and crash-report files
-- Windows and user temporary files
-- Optional npm, pnpm, Yarn, pip, NuGet and Gradle cache cleanup
-- Project build-output scan and optional cleanup
-- Timestamped text reports and CSV project-folder review reports
+**Designed and maintained by [SuBZeRo](https://github.com/Dr-SuBZeRo)**
 
-## Requirements
+[Download latest release](https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/releases) · [Report a bug](https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/issues/new) · [View source](https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner)
 
-- Windows 10/11
-- Windows PowerShell 5.1 or PowerShell 7+
-- Administrator terminal recommended for Windows-wide temporary locations
-- Relevant package managers must already be installed to use their cleanup commands
+</div>
 
-## Quick start
+---
 
-1. Download `Developer-Environment-Deep-Cleaner.ps1` from the latest GitHub Release.
-2. Open Windows Terminal or PowerShell. Run as Administrator if you want Windows-wide temporary cleanup.
-3. Change to the folder containing the script.
-4. Start it:
+## Choose your cleaner
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧹 Windows 11 Deep Cleaner</h3>
+      <p><strong>v2.0.1</strong> · General Windows cleanup</p>
+      <p>Clear temporary files, Windows and graphics caches, supported browser caches, old crash reports and optionally empty Recycle Bin.</p>
+      <ul>
+        <li>Windows and user temp folders</li>
+        <li>DirectX and NVIDIA shader caches</li>
+        <li>Chrome, Edge, Brave, Vivaldi and Firefox cache folders</li>
+        <li>Old Windows Error Reporting files and crash dumps</li>
+        <li>Application-leftover discovery (review only)</li>
+      </ul>
+      <p><a href="https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/releases/tag/v2.0.1">Get Windows cleaner v2.0.1 →</a></p>
+      <p><a href="scripts/Windows11-Deep-Cleaner-v2.0.1.ps1">View script</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛠️ Developer Environment Deep Cleaner</h3>
+      <p><strong>v3.0.1</strong> · Developer tools and build caches</p>
+      <p>Clean selected disposable caches and logs for popular development tools, with optional package-cache and project build-output maintenance.</p>
+      <ul>
+        <li>VS Code, Visual Studio and Antigravity caches</li>
+        <li>ChatGPT/OpenAI desktop cache locations</li>
+        <li>IDE and Codex log / crash-report cleanup</li>
+        <li>Optional npm, pnpm, Yarn, pip, NuGet and Gradle caches</li>
+        <li>Project build-output and dependency review</li>
+      </ul>
+      <p><a href="https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/releases/tag/v3.0.1">Get developer cleaner v3.0.1 →</a></p>
+      <p><a href="scripts/Developer-Environment-Deep-Cleaner.ps1">View script</a></p>
+    </td>
+  </tr>
+</table>
+
+> **Release status:** The scripts are committed to the repository. GitHub Release pages must be published separately; use the release links above to check publication status.
+
+## ✨ Highlights
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <h3>🛡️ Safety-first</h3>
+      <p>Known cache targets, explicit confirmations and review-only discovery for uncertain leftovers.</p>
+    </td>
+    <td width="33%" align="center">
+      <h3>📋 Transparent</h3>
+      <p>Console summaries and timestamped reports help you understand what was scanned or removed.</p>
+    </td>
+    <td width="33%" align="center">
+      <h3>⚙️ PowerShell</h3>
+      <p>Native Windows scripting. No third-party cleaner application or account required.</p>
+    </td>
+  </tr>
+</table>
+
+## 🚀 Quick start
+
+1. Open the [Releases page](https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/releases).
+2. Download the script for the cleanup job you want.
+3. Close the applications whose caches you intend to clean.
+4. Open PowerShell. Run as Administrator when system-wide temporary folders need access.
+5. Start the script from its download location.
+
+### Developer cleaner
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\Developer-Environment-Deep-Cleaner.ps1"
 ```
 
-For preview mode, which lists file/folder deletion candidates without deleting them:
+### Windows cleaner
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\Developer-Environment-Deep-Cleaner.ps1" -PreviewOnly
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\Windows11-Deep-Cleaner-v2.0.1.ps1"
 ```
 
-## Menu
+**Always inspect the script and start with its preview/dry-run option where available.** Do not run cleanup scripts obtained from sources you do not trust.
 
-| Option | Action |
-|---|---|
-| 1 | Clean IDE application caches |
-| 2 | Clean old IDE/Codex logs and crash reports |
-| 3 | Clean Windows and user temporary files |
-| 4 | Clean optional package-manager caches |
-| 5 | Scan project build outputs and dependencies (report only) |
-| 6 | Clean selected project build outputs |
-| 7 | Recommended cleanup (IDE caches, logs, temporary files) |
-| 8 | Full cleanup (recommended cleanup plus optional package caches and project scan) |
+## 🧭 Developer cleaner menu
+
+| Option | Operation |
+|:---:|---|
+| 1 | IDE application caches |
+| 2 | Old IDE / Codex logs and crash reports |
+| 3 | Windows and user temporary files |
+| 4 | Optional package-manager caches |
+| 5 | Project build outputs and dependencies scan |
+| 6 | Project build-output cleanup |
+| 7 | Recommended cleanup |
+| 8 | Full cleanup |
 | 9 | Exit |
 
-## Project scan and build-output cleanup
+## 🧰 Windows cleaner menu
 
-Options 5 and 6 ask you to enter one or more project root directories separated by semicolons. Example:
+| Feature | What it targets |
+|---|---|
+| Temporary files | User and Windows temporary directories |
+| Windows / graphics caches | DirectX shader, NVIDIA and selected Windows caches |
+| Browser caches | Cache folders for supported Chromium browsers and Firefox |
+| Old reports | Eligible old WER reports and crash dumps |
+| Recycle Bin | Recycle Bin on detected local fixed drives |
+| Leftover review | Candidate folders for manual review; no automatic app uninstall |
+
+## 🔐 Safety and exclusions
+
+These utilities are designed to target disposable files, but no cleanup operation is risk-free. Read the script and review the selected paths before proceeding.
+
+**Developer cleaner is designed to preserve:**
+- Project source files and Git repositories
+- IDE settings, profiles, extensions and account credentials
+- Android SDK installations and Gradle wrapper distributions
+- `node_modules`, Python virtual environments and project package directories
+- ChatGPT conversations and Codex configuration/session data
+
+**Windows cleaner is designed to preserve:**
+- Browser passwords, cookies and browsing history
+- Installed applications and registry entries
+- Windows Update components
+- Unrelated personal documents and project files
+
+Locked or protected files may be skipped. Package-manager cache cleanup can trigger large downloads on future builds. Project build folders should only be removed when you are comfortable regenerating them.
+
+## 📁 Repository layout
 
 ```text
-G:\Projects;D:\Work
+Environment-Deep-Cleaner/
+├── scripts/
+│   ├── Developer-Environment-Deep-Cleaner.ps1
+│   └── Windows11-Deep-Cleaner-v2.0.1.ps1
+├── docs/
+│   └── index.html
+├── CHANGELOG.md
+├── RELEASE_NOTES.md
+├── LICENSE
+└── README.md
 ```
 
-The scanner reports folders named `build`, `bin`, `obj`, `.gradle`, `node_modules`, `.venv`, `venv`, and `packages`.
+## 📊 Reports
 
-Only `build`, `bin`, `obj`, and project-local `.gradle` folders are eligible for the dedicated cleanup option. You must type the confirmation phrase shown by the script. Review the paths carefully before confirming.
+The scripts write reports to folders on the current user's Desktop:
 
-## Important safety behaviour
+- `Developer-Cleaner-Reports`
+- `DeepCleaner-Reports`
 
-The utility is intentionally conservative. It does not intentionally remove:
+Review reports before sharing them. They can contain local usernames, paths, machine details or other identifying information.
 
-- Project source files or Git repositories
-- IDE settings, profiles, extensions or account credentials
-- Android SDK installations or Gradle wrapper distributions
-- `node_modules`, Python virtual environments, or project `packages` directories
-- ChatGPT conversations or Codex configuration/session data
-- Browser passwords, cookies or browsing history
-- Windows Update components or Windows Event Logs
-- Registry entries or installed applications
+## 🧪 Compatibility and limitations
 
-Package-manager caches are optional. Removing them can cause future builds or installs to download packages again. The script checks for a .NET SDK before invoking `dotnet nuget`; it can use standalone `nuget.exe` if present.
+- Intended for Windows 11; PowerShell 5.1+.
+- Some cleanup targets depend on the installed application and its version.
+- Run with elevated permissions only when necessary.
+- Cache folder names and contents can change between application releases.
+- Estimated recovered space may differ from the actual change reported by Windows.
+- These scripts are not a substitute for backups or a tested endpoint-management policy.
 
-Locked or inaccessible files may be skipped. Close the relevant IDEs and terminals before cleaning their caches.
+## 🤝 Contributing
 
-## Reports
+Issues, bug reports and carefully reviewed improvements are welcome.
 
-Reports are saved to:
+When reporting a problem, include your Windows version, PowerShell version, cleaner version and the relevant error output. Redact usernames, personal paths, tokens and machine-specific information.
 
-```text
-Desktop\Developer-Cleaner-Reports\
-```
+## 📜 License
 
-They include cleanup actions and, when project scanning finds candidates, a CSV review report.
+Released under the [Apache License 2.0](LICENSE).
 
-## Limitations
+<div align="center">
 
-- Cache folder locations vary by application version and installation method. Only known paths are checked.
-- A folder name alone cannot prove that a project directory is disposable. Review scan results before deleting build outputs.
-- The utility has not been independently validated across every Windows/IDE configuration. Test with `-PreviewOnly` first and review the output.
-- Estimated recovered space is based on pre-deletion file sizes and may differ from actual disk-space changes.
+---
 
-## Contributing
+**Built with care by [SuBZeRo](https://github.com/Dr-SuBZeRo)**
 
-Bug reports and improvements are welcome. Please include:
-- Windows version and PowerShell version
-- The menu option used
-- Relevant error output with usernames, local paths and other personal information redacted
+<sub>Clean responsibly. Keep your development environment under control.</sub>
 
-Do not submit cleanup reports containing personal paths or machine details unless you have reviewed and redacted them.
-
-## License
-
-Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+</div>
