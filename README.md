@@ -2,7 +2,7 @@
 
 # ⚡ Environment Deep Cleaner
 
-### One toolkit. Two cleaners. A cleaner Windows development environment.
+### One toolkit. Two cleaners. One complete system auditor.
 
 <p>
   <a href="https://github.com/Dr-SuBZeRo/Environment-Deep-Cleaner/releases"><img src="https://img.shields.io/github/v/release/Dr-SuBZeRo/Environment-Deep-Cleaner?display_name=tag&style=for-the-badge&color=2563eb" alt="Latest release"></a>
@@ -18,6 +18,50 @@
 </div>
 
 ---
+
+## System audit — Windows 11 System Auditor v1.0.0
+
+Before removing software or files, understand what is installed and where storage is being used. The System Auditor creates a read-only inventory for review and AI-assisted analysis.
+
+**Audit coverage**
+- Windows edition, build, boot time, CPU, RAM, BIOS and graphics adapters
+- Physical disks, volumes, partitions, capacity and free space
+- Installed applications from Windows uninstall registry entries
+- Signed driver inventory and present devices reporting non-OK status
+- Startup entries, Windows services and scheduled tasks
+- Known temporary/cache locations with file counts and size estimates
+- Large files (500 MB+) and folder metadata on selected fixed drives
+- Developer tools and common SDK locations
+- Recent Windows hotfixes and recent critical/error System events
+
+### Run the auditor
+
+Download `scripts/Windows11-System-Auditor-v1.0.0.ps1` and run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\\Windows11-System-Auditor-v1.0.0.ps1"
+```
+
+Reports are written to `Desktop\\Windows-System-Audit\\` in both JSON and Markdown formats.
+
+Optional examples:
+
+```powershell
+# Limit the file scan to selected drives
+.\\Windows11-System-Auditor-v1.0.0.ps1 -ScanRoots C:\\,G:\\
+
+# Skip the recursive file/folder metadata scan
+.\\Windows11-System-Auditor-v1.0.0.ps1 -SkipFileScan
+
+# Include full local paths instead of replacing the user profile with %USERPROFILE%
+.\\Windows11-System-Auditor-v1.0.0.ps1 -IncludeFullPaths
+```
+
+**Read-only guarantee:** The auditor does not delete files, uninstall apps, disable services, change drivers, repair Windows or modify registry settings. File scanning reads metadata only; it never opens file contents. Protected Windows and Program Files directories are excluded from recursive file enumeration to avoid excessive and risky system-wide crawling.
+
+**Privacy:** By default, user-profile paths are replaced with `%USERPROFILE%`. Reports still contain installed app names, device information, filenames, software versions, event messages and other potentially identifying metadata. Inspect both reports before uploading them to an AI service. Avoid `-IncludeFullPaths` unless you specifically need full paths and are comfortable sharing them.
+
+**Interpretation warning:** Empty folders, old cache files, large files, services and startup entries are evidence for review — not proof that something is unnecessary. Do not uninstall or delete anything based solely on a folder name or automated guess.
 
 ## Choose your cleaner
 
