@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.0 — Windows 11 System Auditor
+
+- Added read-only system inventory for Windows edition/build, hardware, memory and graphics.
+- Added physical disk, volume and partition inventory.
+- Added installed application inventory from Windows uninstall registry entries.
+- Added signed driver inventory and present devices with non-OK status.
+- Added startup entries, services and scheduled tasks.
+- Added known temp/cache folder size and age inventory.
+- Added metadata-only large-file and folder scan for selected fixed drives.
+- Added developer tool and common SDK directory discovery.
+- Added recent hotfix and System event summary.
+- Added JSON and Markdown report generation with user-profile path redaction by default.
+- No delete, uninstall, repair, service modification, driver change or registry modification operations.
+
 ## v3.0.1 — Developer Environment Deep Cleaner
 
 - Fixed NuGet cleanup detection so `dotnet nuget locals` is only invoked when a .NET SDK is installed.
