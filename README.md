@@ -19,7 +19,7 @@
 
 ---
 
-## System audit — Windows 11 System Auditor v1.0.0
+## System audit — Windows 11 System Auditor v1.0.1
 
 Before removing software or files, understand what is installed and where storage is being used. The System Auditor creates a read-only inventory for review and AI-assisted analysis.
 
@@ -28,6 +28,7 @@ Before removing software or files, understand what is installed and where storag
 - Physical disks, volumes, partitions, capacity and free space
 - Installed applications from Windows uninstall registry entries
 - Signed driver inventory and present devices reporting non-OK status
+- Complete Windows services inventory: running/stopped state, startup type, account, executable path and advisory review classification
 - Startup entries, Windows services and scheduled tasks
 - Known temporary/cache locations with file counts and size estimates
 - Large files (500 MB+) and folder metadata on selected fixed drives
@@ -36,7 +37,7 @@ Before removing software or files, understand what is installed and where storag
 
 ### Run the auditor
 
-Download `scripts/Windows11-System-Auditor-v1.0.0.ps1` and run:
+Download `scripts/Windows11-System-Auditor-v1.0.1.ps1` and run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\\Windows11-System-Auditor-v1.0.0.ps1"
@@ -61,7 +62,7 @@ Optional examples:
 
 **Privacy:** By default, user-profile paths are replaced with `%USERPROFILE%`. Reports still contain installed app names, device information, filenames, software versions, event messages and other potentially identifying metadata. Inspect both reports before uploading them to an AI service. Avoid `-IncludeFullPaths` unless you specifically need full paths and are comfortable sharing them.
 
-**Interpretation warning:** Empty folders, old cache files, large files, services and startup entries are evidence for review — not proof that something is unnecessary. Do not uninstall or delete anything based solely on a folder name or automated guess.
+**Interpretation warning:** Empty folders, old cache files, large files, services and startup entries are evidence for review — not proof that something is unnecessary. Service classifications are advisory only; do not disable a service without verifying dependencies, the feature it supports and vendor guidance. Do not uninstall or delete anything based solely on a folder name or automated guess.
 
 ## Choose your cleaner
 
