@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.1 — Windows 11 System Auditor
+
+- Expanded service inventory to include all services, including stopped and disabled entries.
+- Added service state, startup mode, logon account, process ID, service type, exit code, description and executable path.
+- Added conservative advisory classifications and review notes; no service changes are performed.
+- Added a complete services table and review notes to the Markdown report.
+
+
 ## v1.0.0 — Windows 11 System Auditor
 
 - Added read-only system inventory for Windows edition/build, hardware, memory and graphics.
